@@ -1,0 +1,190 @@
+<mxfile host="app.diagrams.net" agent="EventQR architecture" version="24.7.17" type="device">
+  <diagram id="eventqr-target-architecture" name="EventQR - Target Architecture">
+    <mxGraphModel dx="1800" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="frontendLane" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F9FF;strokeColor=#6C8EBF;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="35" y="130" width="1730" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="apiLane" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8F0;strokeColor=#D79B00;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="35" y="290" width="1730" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="computeLane" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFCF0;strokeColor=#D6B656;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="35" y="435" width="1730" height="185" as="geometry"/>
+        </mxCell>
+        <mxCell id="dataLane" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5FBF5;strokeColor=#82B366;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="35" y="635" width="1730" height="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="opsLane" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8F5FC;strokeColor=#9673A6;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="35" y="920" width="1730" height="235" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="title" value="EVENTQR — KIẾN TRÚC MỤC TIÊU TOÀN HỆ THỐNG" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="1200" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Đăng ký sự kiện • phát hành vé QR • thông báo email • check-in • thống kê" style="text;html=1;align=center;verticalAlign=middle;fontSize=15;fontColor=#555555;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="300" y="60" width="1200" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend" value="Màu: Frontend xanh dương • API cam • Lambda vàng • DynamoDB xanh lá • S3 xanh lam • SNS đỏ • Security / Monitoring tím. Mũi tên chỉ hướng luồng." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#999999;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="250" y="95" width="1300" height="25" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="frontendLabel" value="1. FRONTEND" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#1F4E79;" vertex="1" parent="1">
+          <mxGeometry x="55" y="135" width="250" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="apiLabel" value="2. API LAYER" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#A65E00;" vertex="1" parent="1">
+          <mxGeometry x="55" y="295" width="250" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="computeLabel" value="3. COMPUTE LAYER" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#9A7B00;" vertex="1" parent="1">
+          <mxGeometry x="55" y="440" width="300" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="dataLabel" value="4. DATA &amp; MESSAGING LAYER" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#38761D;" vertex="1" parent="1">
+          <mxGeometry x="55" y="640" width="380" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="opsLabel" value="5. MONITORING &amp; SECURITY" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#674EA7;" vertex="1" parent="1">
+          <mxGeometry x="55" y="925" width="380" height="25" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="users" value="Người dùng&lt;br&gt;Ban tổ chức • Người tham dự • Nhân viên check-in" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D9EAF7;strokeColor=#6C8EBF;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="75" y="185" width="330" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="frontend" value="EventQR Web UI (trình duyệt)&lt;br&gt;Tạo sự kiện • Đăng ký / xem vé • Hiển thị QR&lt;br&gt;Camera quét QR • Hiển thị kết quả check-in và thống kê" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D9EAF7;strokeColor=#6C8EBF;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="175" width="620" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="api" value="Amazon API Gateway — HTTP API&lt;br&gt;POST /events • POST /events/{eventId}/registrations&lt;br&gt;POST /events/{eventId}/tickets • GET /tickets/{ticketId}/qr&lt;br&gt;POST /check-ins • GET /events/{eventId}/stats" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE5CD;strokeColor=#D79B00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="590" y="325" width="680" height="85" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="lambdaEvent" value="AWS Lambda&lt;br&gt;Event Handler&lt;br&gt;Tạo / đọc sự kiện" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="485" width="370" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="lambdaTicket" value="AWS Lambda&lt;br&gt;Registration, Ticket &amp; QR Handler&lt;br&gt;Đăng ký • phát hành vé • ký HMAC • tạo link" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="475" y="485" width="370" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="lambdaCheckin" value="AWS Lambda&lt;br&gt;Check-in Handler&lt;br&gt;Xác thực QR • chống check-in trùng" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="885" y="485" width="370" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="lambdaStats" value="AWS Lambda&lt;br&gt;Statistics Handler&lt;br&gt;Tổng hợp sự kiện / lượt check-in" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1295" y="485" width="370" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="lambdaNote" value="Các hộp Lambda biểu diễn trách nhiệm xử lý logic; có thể triển khai thành một hoặc nhiều function." style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#666666;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="470" y="590" width="790" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ddbEvents" value="Amazon DynamoDB&lt;br&gt;eventqr-events&lt;br&gt;PK: eventId&lt;br&gt;Thông tin sự kiện" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="695" width="250" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="ddbTickets" value="Amazon DynamoDB&lt;br&gt;eventqr-tickets&lt;br&gt;PK: ticketId • GSI: eventId-index&lt;br&gt;Vé, trạng thái, thời điểm check-in" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="695" width="280" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="ddbBlocklist" value="Amazon DynamoDB&lt;br&gt;eventqr-blocklist&lt;br&gt;PK: ticketId • TTL: expiresAt&lt;br&gt;Vé bị thu hồi / hết hạn" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="645" y="695" width="255" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" value="Amazon S3&lt;br&gt;Object QR của vé&lt;br&gt;Bucket riêng tư • mã hóa&lt;br&gt;Presigned URL có thời hạn" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DDEBF7;strokeColor=#6C8EBF;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="925" y="695" width="245" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="sns" value="Amazon SNS&lt;br&gt;Topic thông báo vé&lt;br&gt;Publish email gồm thông tin vé / link QR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4CCCC;strokeColor=#CC0000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1195" y="695" width="245" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="email" value="Hộp thư người tham dự&lt;br&gt;Nhận xác nhận đăng ký / vé QR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE5CD;strokeColor=#D79B00;" vertex="1" parent="1">
+          <mxGeometry x="1465" y="715" width="250" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="dataNote" value="Thống kê: truy vấn vé theo eventId-index và tổng hợp trạng thái vé/check-in; kiểm tra phân trang và độ trễ nhất quán khi triển khai." style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#555555;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="310" y="850" width="1000" height="35" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="cloudwatch" value="Amazon CloudWatch&lt;br&gt;Lambda logs • metrics • alarms&lt;br&gt;Theo dõi lỗi, độ trễ và lượng check-in" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E4DFEC;strokeColor=#9673A6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="980" width="520" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="security" value="Kiểm soát bảo mật&lt;br&gt;HTTPS • IAM least privilege cho Lambda&lt;br&gt;HMAC key chỉ ở backend / Secrets Manager&lt;br&gt;S3 riêng tư • Presigned URL giới hạn quyền / thời hạn" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E4DFEC;strokeColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="660" y="970" width="530" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="secrets" value="AWS Secrets Manager&lt;br&gt;eventqr/hmac-key&lt;br&gt;Backend lấy key để ký / xác minh HMAC&lt;br&gt;Không trả giá trị Secret cho client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EADCF8;strokeColor=#9673A6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1265" y="970" width="450" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer" value="Sơ đồ mô tả kiến trúc đích của hệ thống; không phải xác nhận trạng thái triển khai thực tế." style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#666666;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="350" y="1120" width="1100" height="25" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edgeUsersFrontend" value="HTTPS: tạo sự kiện / đăng ký / xem vé / quét QR" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;" edge="1" parent="1" source="users" target="frontend">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edgeFrontendApi" value="HTTPS request / response" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#D79B00;" edge="1" parent="1" source="frontend" target="api">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edgeApiEvent" value="POST /events" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#D79B00;" edge="1" parent="1" source="api" target="lambdaEvent">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edgeApiTicket" value="POST registration / tickets; GET QR" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#D79B00;" edge="1" parent="1" source="api" target="lambdaTicket">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edgeApiCheckin" value="POST /check-ins" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#D79B00;" edge="1" parent="1" source="api" target="lambdaCheckin">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edgeApiStats" value="GET /events/{eventId}/stats" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#D79B00;" edge="1" parent="1" source="api" target="lambdaStats">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edgeEventTable" value="Tạo / đọc sự kiện" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#38761D;" edge="1" parent="1" source="lambdaEvent" target="ddbEvents">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edgeTicketEvent" value="Kiểm tra eventId" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#38761D;" edge="1" parent="1" source="lambdaTicket" target="ddbEvents">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edgeTicketTable" value="Tạo và đọc vé / trạng thái" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#38761D;" edge="1" parent="1" source="lambdaTicket" target="ddbTickets">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edgeCheckinTicketUpdate" value="Đọc trạng thái; conditional update ISSUED → CHECKED_IN; từ chối nếu đã dùng" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#38761D;" edge="1" parent="1" source="lambdaCheckin" target="ddbTickets">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edgeCheckinBlocklist" value="Kiểm tra ticketId / expiresAt trước khi chấp nhận" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#38761D;" edge="1" parent="1" source="lambdaCheckin" target="ddbBlocklist">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edgeStatsTickets" value="Query GSI eventId-index; đếm vé đã check-in" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#38761D;" edge="1" parent="1" source="lambdaStats" target="ddbTickets">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edgeStatsEvents" value="Đọc thông tin sự kiện" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#38761D;" edge="1" parent="1" source="lambdaStats" target="ddbEvents">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edgeQrS3" value="Lưu ảnh QR / lấy Presigned URL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6C8EBF;" edge="1" parent="1" source="lambdaTicket" target="s3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edgeFrontendS3" value="GET object bằng Presigned URL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6C8EBF;" edge="1" parent="1" source="frontend" target="s3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edgeTicketSecret" value="GetSecretValue để ký QR" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#9673A6;" edge="1" parent="1" source="lambdaTicket" target="secrets">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edgeCheckinSecret" value="GetSecretValue để xác minh HMAC" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#9673A6;" edge="1" parent="1" source="lambdaCheckin" target="secrets">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edgeTicketSNS" value="Publish email vé + link QR" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#CC0000;" edge="1" parent="1" source="lambdaTicket" target="sns">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edgeSnsEmail" value="Gửi thông báo email" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#CC0000;" edge="1" parent="1" source="sns" target="email">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edgeEmailUser" value="Thông báo vé / link QR" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#CC0000;" edge="1" parent="1" source="email" target="users">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edgeEventLogs" value="Logs / metrics" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#9673A6;" edge="1" parent="1" source="lambdaEvent" target="cloudwatch">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edgeTicketLogs" value="Logs / metrics" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#9673A6;" edge="1" parent="1" source="lambdaTicket" target="cloudwatch">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edgeCheckinLogs" value="Logs / metrics" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#9673A6;" edge="1" parent="1" source="lambdaCheckin" target="cloudwatch">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edgeStatsLogs" value="Logs / metrics" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#9673A6;" edge="1" parent="1" source="lambdaStats" target="cloudwatch">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
